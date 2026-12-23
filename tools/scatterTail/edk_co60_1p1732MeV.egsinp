@@ -1,0 +1,104 @@
+###############################################################################
+#  EDKnrc input: the energy-deposition kernel of the Co-60 line 1.1732 MeV in water
+#  (H2O521ICRU from 521icru.pegs4dat: AE = 0.521 MeV total = 10 keV kinetic,
+#  AP = 10 keV). One input per Co-60 line, the two lines weighted equally.
+#  Radii in cm.  Run:  edknrc -i edk_co60_1p1732MeV -p 521icru
+###############################################################################
+
+TITLE= EDK Co-60 line 1.1732 MeV at origin, water 521ICRU
+
+##########################
+:start I/O control:
+IRESUME= first
+STORE DATA ARRAYS= yes
+PRINT OUT EDK FILE= yes
+:stop I/O control:
+##########################
+
+##########################
+:start Monte Carlo inputs:
+NUMBER OF HISTORIES= 10000000
+INITIAL RANDOM NO. SEEDS= 11, 71
+IFULL= ENERGY DEPOSITION KERNEL
+DOPPLER BROADENING= On
+:stop Monte Carlo inputs:
+##########################
+
+##########################
+:start geometrical inputs:
+NUMBER OF CONES= 48          # 48 cones of 3.75 deg (48 = $MAXCANGLE in edknrc.mortran)
+ANGLES= 3.75
+# 65 shells (= $MAXRADII): 0.05 mm steps to 1 mm, then coarser to 60 mm,
+# plus 3 thick outer shells to 600 mm (Mackie 1988 used a 60 g/cm2 sphere,
+# so F_tot is comparable; scatter from beyond 60 mm is still simulated)
+RADII= 0.005,0.010,0.015,0.020,0.025,0.030,0.035,0.040,0.045,0.050,
+       0.055,0.060,0.065,0.070,0.075,0.080,0.085,0.090,0.095,0.100,
+       0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.20,
+       0.225,0.25,0.275,0.30,0.325,0.35,0.375,0.40,0.425,0.45,0.475,0.50,
+       0.6,0.7,0.8,0.9,1.0,
+       1.2,1.4,1.6,1.8,2.0,
+       2.25,2.5,2.75,3.0,
+       3.5,4.0,4.5,5.0,5.5,6.0,
+       8.0,20.0,60.0
+MEDIA= H2O521ICRU;
+MEDNUM= 1
+START REGION= 2
+STOP REGION= 3121             # 1 + 48 cones x 65 shells
+:stop geometrical inputs:
+##########################
+
+##########################
+:start source inputs:
+INCIDENT PARTICLE= photon
+INCIDENT ENERGY= monoenergetic
+INCIDENT KINETIC ENERGY(MEV)= 1.1732
+SOURCE NUMBER= 0              # photon along +z forced to interact at the origin
+:stop source inputs:
+##########################
+
+##########################
+:start MC transport parameter:
+Global ECUT= 0.521
+Global PCUT= 0.010
+Global SMAX= 0.0
+ESTEPE= 0.25
+XImax= 0.0
+Skin depth for BCA= 3
+Boundary crossing algorithm= EXACT
+Electron-step algorithm= PRESTA-II
+Spin effects= on
+Brems angular sampling= KM
+Triplet production= Off
+Brems cross sections= NIST
+Bound Compton scattering= On
+Radiative Compton corrections= Off
+Electron Impact Ionization= Off
+Pair angular sampling= Simple
+Photoelectron angular sampling= On
+Pair cross sections= BH
+Photon cross sections= xcom
+Photon cross-sections output= Off
+Compton cross sections= compton_sigma.data
+Rayleigh scattering= On
+Atomic relaxations= On
+:stop MC transport parameter:
+##########################
+
+##########################
+:start variance reduction:
+ELECTRON RANGE REJECTION= off  # off: no brems lost from range-rejected electrons
+ESAVEIN= 1.0
+EXPONENTIAL TRANSFORM C= 0.0000
+PHOTON FORCING= Off
+START FORCING= 1
+STOP FORCING AFTER= 1
+:stop variance reduction:
+##########################
+
+##########################
+:start plot control:
+PLOTTING= Off
+PLOT RADIAL REGION IX= 1
+PLOT CONICAL REGION IC= 1
+:stop plot control:
+##########################

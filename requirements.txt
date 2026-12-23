@@ -1,0 +1,11 @@
+# the versions tested, pinned: requirements-lock.txt (pip install -r requirements-lock.txt for the same environment)
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+pydicom>=3.0
+matplotlib>=3.9
+wgpu==0.32.0        # the dose on the GPU: any card with Vulkan, Metal or Direct3D 12 (NVIDIA, AMD, Intel, Apple)
+                    # (pinned: wgpu-py changes its interface between releases; the others take any newer version)
+imagecodecs         # compressed DICOM images (JPEG Lossless, JPEG, JPEG-LS, JPEG 2000) when pydicom has no decoder
+openpyxl            # the Output table saved as an Excel workbook
+# optional parts: requirements-optional.txt

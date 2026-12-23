@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
+profiles/*.json -text
+*.npz binary
+*.docx binary
+*.png binary
+*.ico binary

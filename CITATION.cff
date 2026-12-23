@@ -1,0 +1,94 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this entry for the software, BEDROCK for the BED it checks against, and the papers behind the dose
+  formalism, the BED equation and the single-beam profile you used (each profile file lists its sources).
+title: "BEDMAP (Biologically Effective Dose Mapping & Analysis Package): per-shot dose and voxel biologically effective dose for Gamma Knife plans"
+abstract: >-
+  Recomputes the dose of every shot of a Leksell Gamma Knife plan from its TPS archive, on any grid, with
+  interchangeable single-beam profiles (computed from the Co-60 sources and an EGSnrc water kernel, or derived from
+  published measurements), and the voxel biologically effective dose
+  of the shot sequence (Millar and Canney 1993, eq. 21) after a conformance check against BEDROCK.
+type: software
+authors:
+  - family-names: Sozer
+    given-names: Alperen
+    email: a.sozer.md@gmail.com
+    orcid: "https://orcid.org/0000-0001-6475-7094"
+license: AGPL-3.0-or-later
+version: 1.0.0
+repository-code: "https://github.com/wolfsWord-labs/BEDMAP"
+date-released: 2026-12-22
+doi: 10.5281/zenodo.25533139
+keywords:
+  - biologically effective dose
+  - radiosurgery
+  - gamma knife
+  - dose calculation
+  - incomplete repair
+
+references:
+  - type: software
+    title: "BEDROCK: Biologically Effective Dose Research & Open Computation Kit"
+    authors:
+      - family-names: Sozer
+        given-names: Alperen
+    version: 1.0.0
+    year: 2026
+    doi: 10.5281/zenodo.25533112
+    repository-code: "https://github.com/wolfsWord-labs/BEDROCK"
+    notes: BEDMAP checks its BED against BEDROCK's bedrockVoxel.calculateBed before computing any BED.
+  - type: article
+    title: >-
+      Derivation and application of equations describing the effects of fractionated protracted irradiation, based
+      on multiple and incomplete repair processes. Part I. Derivation of equations
+    authors:
+      - family-names: Millar
+        given-names: W. T.
+      - family-names: Canney
+        given-names: P. A.
+    journal: International Journal of Radiation Biology
+    year: 1993
+    volume: 64
+    issue: 3
+    start: 275
+    end: 291
+    doi: 10.1080/09553009314551431
+    notes: Equation 21, the voxel BED.
+  - type: article
+    title: Verification of source and collimator configuration for Gamma Knife Perfexion using panoramic imaging
+    authors:
+      - family-names: Cho
+        given-names: Young-Bin
+      - family-names: van Prooijen
+        given-names: Monique
+      - family-names: Jaffray
+        given-names: David A.
+      - family-names: Islam
+        given-names: Mohammad K.
+    journal: Medical Physics
+    year: 2010
+    volume: 37
+    issue: 3
+    start: 1325
+    end: 1331
+    doi: 10.1118/1.3327458
+    notes: Source geometry (Table I) and the TMR dose formalism (eq. 4).
+  - type: article
+    title: Fast verification of Gamma Knife treatment plans
+    authors:
+      - family-names: Zhang
+        given-names: P.
+      - family-names: Dean
+        given-names: D.
+      - family-names: Wu
+        given-names: Q. J.
+      - family-names: Sibata
+        given-names: C.
+    journal: Journal of Applied Clinical Medical Physics
+    year: 2000
+    volume: 1
+    issue: 4
+    start: 158
+    end: 164
+    doi: 10.1120/jacmp.v1i4.2638
+    notes: Skull-scaling instrument geometry (Table II) and the interpolation of the skull surface.

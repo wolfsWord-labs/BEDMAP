@@ -1,0 +1,4 @@
+# optional: pip install SimpleITK (registration of follow-up MR that the TPS has not registered)
+SimpleITK
+# optional, NVIDIA cards only: pip install cupy-cuda12x (PKS on CUDA, faster there than the WebGPU path; not installed
+# from this file, which must install on every computer)
